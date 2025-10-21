@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mariage de Esther &amp; Cléophas — Invitation</title>
+  <meta name="description" content="Invitation au mariage de Esther &amp; Cléophas" />
+  <link rel="preload" href="./style.css" as="style">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Header Pro -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#top">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <strong class="brand__name caps">Esther &amp; Cléophas</strong>
+      </a>
+      <button class="nav__toggle caps" id="navToggle" aria-controls="mainNav" aria-expanded="false">MENU</button>
+      <div class="nav__links caps" id="mainNav">
+        <a href="#rsvp">RSVP</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#infos">Infos</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero__content container">
+      <h1 class="hero__title caps">Mariage de <span class="couple">Esther &amp; Cléophas</span></h1>
+      <p id="inviteeGreeting" class="hero__subtitle" aria-live="polite">Bienvenue !</p>
+      <p class="hero__date">Samedi 14 juin 2026 • Paris</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- RSVP -->
+    <section id="rsvp" class="card" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title" class="card__title caps">RSVP — Confirmez votre présence</h2>
+      <form id="rsvpForm" novalidate>
+        <div class="form-row">
+          <label for="fullName">Nom complet</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-required="true" placeholder="Votre nom et prénom" />
+        </div>
+
+        <div class="form-row">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-required="true" placeholder="email@exemple.com" />
+        </div>
+
+        <div class="form-row">
+          <label for="attendance">Présence</label>
+          <select id="attendance" name="attendance" required aria-required="true">
+            <option value="" selected disabled>Choisissez une option</option>
+            <option value="oui">Oui, avec joie</option>
+            <option value="non">Non, malheureusement</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Un petit mot (optionnel)</label>
+          <textarea id="message" name="message" rows="4" placeholder="Laissez-nous un message…"></textarea>
+        </div>
+
+        <button id="rsvpSendBtn" type="submit" class="btn caps">Envoyer ma réponse</button>
+        <p id="rsvpStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </section>
+
+    <!-- Galerie -->
+    <section id="gallery" class="gallery card" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="card__title caps">Galerie</h2>
+      <div class="grid">
+        <a href="images/photo1.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Nos regards se rencontrent, le temps s’arrête.">
+          <img src="images/photo1.jpeg" alt="Esther et Cléophas main dans la main" loading="lazy" />
+          <span class="caption">Nos regards se rencontrent, le temps s’arrête.</span>
+        </a>
+        <a href="images/photo2.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Toi &amp; moi, à l’infini et au‑delà.">
+          <img src="images/photo2.jpeg" alt="Sourires complices au soleil" loading="lazy" />
+          <span class="caption">Toi &amp; moi, à l’infini et au‑delà.</span>
+        </a>
+        <a href="images/photo3.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Chaque battement de nos cœurs écrit notre histoire.">
+          <img src="images/photo3.jpeg" alt="Épaule contre épaule" loading="lazy" />
+          <span class="caption">Chaque battement de nos cœurs écrit notre histoire.</span>
+        </a>
+        <a href="images/photo4.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Nos mains se cherchent, nos âmes se trouvent.">
+          <img src="images/photo4.jpeg" alt="Mains enlacées" loading="lazy" />
+          <span class="caption">Nos mains se cherchent, nos âmes se trouvent.</span>
+        </a>
+        <a href="images/photo5.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Ton sourire est mon plus beau oui.">
+          <img src="images/photo5.jpeg" alt="Rires partagés" loading="lazy" />
+          <span class="caption">Ton sourire est mon plus beau oui.</span>
+        </a>
+        <a href="images/photo6.jpeg" class="grid__item" data-lightbox="gallery" data-caption="Deux cœurs, un horizon.">
+          <img src="images/photo6.jpeg" alt="Promenade au crépuscule" loading="lazy" />
+          <span class="caption">Deux cœurs, un horizon.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Infos -->
+    <section id="infos" class="card" aria-labelledby="infos-title">
+      <h2 id="infos-title" class="card__title caps">Informations pratiques</h2>
+      <p>Lieu : Paris • Date : 14 juin 2026 • Tenue : chic et confortable ✨</p>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button id="lightboxClose" class="lightbox__close" aria-label="Fermer l’aperçu">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCaption" class="lightbox__caption" aria-live="polite"></p>
+  </div>
+
+  <footer class="footer">
+    <p class="caps">© Esther &amp; Cléophas — destineecleophasesther.com</p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
